@@ -286,6 +286,140 @@ section { padding: 28px 32px; }
   margin: 4px 4px 0 0;
 }
 
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.project-card h2 { margin-bottom: 8px; }
+
+#projects.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+#projects.is-single > .project-card {
+  width: 100%;
+  max-width: 600px;
+}
+
+.project-desc { margin-bottom: 4px; }
+
+.project-empty p { margin-bottom: 0; }
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.lang-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-tag i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.project-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background: var(--glass);
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .2s, background .2s, filter .2s;
+}
+
+.project-link:hover {
+  background: var(--edge);
+  transform: translateY(-2px);
+}
+
+.project-link--primary {
+  border-color: transparent;
+  background: var(--a);
+  color: #fff;
+}
+
+.project-link--primary:hover {
+  background: var(--a);
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  margin-left: auto;
+  font-size: .78rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.project-stars {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.project-updated {
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.projects-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: -10px 2px 20px;
+  font-size: .82rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.projects-foot a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.projects-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--a);
+}
+
 #clock {
   font-size: 2.6rem;
   font-weight: 800;
@@ -409,6 +543,164 @@ section { padding: 28px 32px; }
   line-height: 1.35;
   color: var(--soft);
 }
+
+.gh-insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gh-mini {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--gh-card);
+}
+
+.gh-mini-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-bottom: 10px;
+}
+
+.gh-mini-head h3 { font-size: .95rem; }
+
+.gh-mini-badge {
+  padding: 2px 9px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background: var(--glass);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.gh-mini-badge.is-complete {
+  border-color: transparent;
+  background: var(--c);
+  color: #06352c;
+}
+
+.gh-mini-note {
+  margin: 10px 0 0;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.gh-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  min-height: 52px;
+}
+
+.gh-week-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gh-week-label {
+  font-size: .66rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.gh-week-dot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 32px;
+  aspect-ratio: 1;
+  border: 1px solid var(--gh-line);
+  border-radius: 10px;
+  background: var(--shade);
+  color: var(--soft);
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-week-cell.is-active .gh-week-dot {
+  border-color: transparent;
+  background: var(--c);
+  color: #06352c;
+  box-shadow: 0 4px 12px rgba(47,209,168,.25);
+}
+
+.gh-week-cell.is-today .gh-week-dot {
+  outline: 2px solid var(--a);
+  outline-offset: 2px;
+}
+
+.gh-week-cell.is-future { opacity: .38; }
+
+.gh-lang-bar {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 12px;
+  margin: 2px 0 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--shade);
+}
+
+.gh-lang-segment {
+  flex: 1 1 0;
+  min-width: 3px;
+  height: 100%;
+  border-radius: 99px;
+}
+
+.gh-lang-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px 14px;
+  min-height: 20px;
+  margin-top: auto;
+}
+
+.gh-lang-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.gh-lang-item i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.gh-lang-item strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.gh-lang-legend .gh-panel-note { margin: 0; }
 
 .gh-panel {
   margin-bottom: 18px;
@@ -788,21 +1080,34 @@ footer {
 </div>
 </section>
 
-<div class="grid" id="projects">
+<div class="grid" id="projects" aria-busy="true" aria-label="Projects">
 
-<section class="glass">
+<section class="glass project-card">
 <h2>My first website</h2>
-<p>This page, made with HTML, CSS and JavaScript.</p>
-<span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+<p class="project-desc">This page, made with HTML, CSS and JavaScript.</p>
+<div class="project-tags">
+<span class="tag lang-tag"><i style="background:#e34c26" aria-hidden="true"></i>HTML</span>
+<span class="tag lang-tag"><i style="background:#563d7c" aria-hidden="true"></i>CSS</span>
+<span class="tag lang-tag"><i style="background:#f1e05a" aria-hidden="true"></i>JavaScript</span>
+</div>
+<div class="project-foot">
+<div class="project-links">
+<a class="project-link project-link--primary" href="https://github.com/Topiko714/my-first-site" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a>
+</div>
+</div>
 </section>
 
-<section class="glass">
+<section class="glass project-card project-empty">
 <h2>Next project</h2>
 <p>A 2D platformer game.</p>
-<span class="tag">Planned</span>
+<div class="project-tags"><span class="tag">Planned</span></div>
 </section>
 
 </div>
+<p class="projects-foot" id="projects-foot">
+<span id="projects-note" role="status">Syncing projects from GitHub…</span>
+<a href="https://github.com/Topiko714?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a>
+</p>
 
 <section class="glass full" id="github" aria-busy="true">
 <div class="gh-head">
@@ -829,6 +1134,28 @@ footer {
   <div class="gh-stat"><strong id="gh-commits">—</strong><span>Commits · 12mo</span></div>
   <div class="gh-stat"><strong id="gh-active">—</strong><span>Active days · 30d</span></div>
   <div class="gh-stat"><strong id="gh-followers">—</strong><span>Followers</span></div>
+</div>
+
+<div class="gh-insights">
+  <div class="gh-mini" role="group" aria-labelledby="gh-week-title">
+    <div class="gh-mini-head">
+      <h3 id="gh-week-title">Weekly goal</h3>
+      <span class="gh-mini-badge" id="gh-week-badge">— / 3 days</span>
+    </div>
+    <div class="gh-week" id="gh-week" role="img" aria-label="Weekly commit goal loading"></div>
+    <p class="gh-mini-note" id="gh-week-note">Loading this week's commits…</p>
+  </div>
+  <div class="gh-mini" role="group" aria-labelledby="gh-lang-title">
+    <div class="gh-mini-head">
+      <h3 id="gh-lang-title">Language mix</h3>
+      <span class="gh-mini-badge" id="gh-lang-badge">—</span>
+    </div>
+    <div class="gh-lang-bar" id="gh-lang-bar" role="img" aria-label="Language mix loading"></div>
+    <div class="gh-lang-legend" id="gh-lang-legend">
+      <p class="gh-panel-note">Loading…</p>
+    </div>
+    <p class="gh-mini-note" id="gh-lang-note">Reading public repositories…</p>
+  </div>
 </div>
 
 <div class="gh-panel">
@@ -908,14 +1235,16 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   type();
 }
 
-document.querySelectorAll(".glass").forEach(element => {
+function attachGlassGlow(element) {
   element.addEventListener("pointermove", event => {
     const rect = element.getBoundingClientRect();
 
     element.style.setProperty("--x", `${event.clientX - rect.left}px`);
     element.style.setProperty("--y", `${event.clientY - rect.top}px`);
   });
-});
+}
+
+document.querySelectorAll(".glass").forEach(attachGlassGlow);
 
 const skills = document.getElementById("skills");
 
@@ -947,11 +1276,49 @@ setInterval(tick, 1000);
 
 const GITHUB_USER = "Topiko714";
 const GITHUB_API = "https://api.github.com";
-const GH_CACHE_KEY = `gh-activity:${GITHUB_USER}`;
+const GH_CACHE_KEY = `gh-activity:${GITHUB_USER}:v2`;
 const GH_CACHE_TTL = 5 * 60 * 1000;
 const GH_MAX_ITEMS = 8;
+const GH_MAX_PROJECTS = 6;
+const GH_LANGUAGE_REPO_LIMIT = 10;
+const GH_WEEKLY_GOAL = 3;
+const FEATURED_REPO = "my-first-site";
+const FEATURED_PROJECT = {
+  title: "My first website",
+  description: "This page, made with HTML, CSS and JavaScript.",
+  repoUrl: `https://github.com/${GITHUB_USER}/${FEATURED_REPO}`,
+  languages: ["HTML", "CSS", "JavaScript"]
+};
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WEEKDAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const WEEKDAY_LABELS = ["M", "T", "W", "T", "F", "S", "S"];
+const OTHER_LANGUAGE_COLOR = "#8b949e";
+const LANGUAGE_COLORS = {
+  HTML: "#e34c26",
+  CSS: "#563d7c",
+  JavaScript: "#f1e05a",
+  TypeScript: "#3178c6",
+  Python: "#3572a5",
+  Java: "#b07219",
+  "C#": "#178600",
+  "C++": "#f34b7d",
+  C: "#6e7781",
+  Shell: "#89e051",
+  Go: "#00add8",
+  Rust: "#dea584",
+  Ruby: "#701516",
+  PHP: "#4f5d95",
+  Swift: "#f05138",
+  Kotlin: "#a97bff",
+  Dart: "#00b4ab",
+  Lua: "#4b6fa8",
+  R: "#198ce7",
+  Vue: "#41b883",
+  SCSS: "#c6538c",
+  Sass: "#c6538c"
+};
+const LANGUAGE_FALLBACK_COLORS = ["#3d7bff", "#ff5d73", "#2fd1a8", "#f5a623", "#9b6dff", "#00b8d9"];
 
 const ghSection = document.getElementById("github");
 const ghStatus = document.getElementById("gh-status");
@@ -964,6 +1331,15 @@ const heatmapScroll = document.getElementById("heatmap-scroll");
 const heatmapMonths = document.getElementById("heatmap-months");
 const heatmapGrid = document.getElementById("heatmap-grid");
 const heatmapSummary = document.getElementById("heatmap-summary");
+const ghWeekBadge = document.getElementById("gh-week-badge");
+const ghWeek = document.getElementById("gh-week");
+const ghWeekNote = document.getElementById("gh-week-note");
+const ghLangBadge = document.getElementById("gh-lang-badge");
+const ghLangBar = document.getElementById("gh-lang-bar");
+const ghLangLegend = document.getElementById("gh-lang-legend");
+const ghLangNote = document.getElementById("gh-lang-note");
+const projectsGrid = document.getElementById("projects");
+const projectsNote = document.getElementById("projects-note");
 
 const ghStats = {
   repos: document.getElementById("gh-repos"),
@@ -1059,6 +1435,33 @@ function getHeatmapStart() {
   return addDays(today, -(today.getDay() + 52 * 7));
 }
 
+function getWeekStart(date) {
+  const start = new Date(date);
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  return start;
+}
+
+function allocatePercents(values) {
+  const total = values.reduce((sum, value) => sum + value, 0);
+  if (total <= 0) return values.map(() => 0);
+
+  const exact = values.map(value => (value / total) * 100);
+  const shares = exact.map(Math.floor);
+  let remaining = 100 - shares.reduce((sum, value) => sum + value, 0);
+
+  exact
+    .map((value, index) => ({ index, remainder: value - shares[index] }))
+    .sort((a, b) => b.remainder - a.remainder)
+    .forEach(item => {
+      if (remaining <= 0) return;
+      shares[item.index]++;
+      remaining--;
+    });
+
+  return shares;
+}
+
 function formatFullDate(date) {
   return date.toLocaleDateString("en-GB", {
     day: "numeric",
@@ -1130,7 +1533,142 @@ function normalizeEvent(event) {
   };
 }
 
-function buildGithubModel({ profile, events, commitSearch, repos }) {
+function normalizeExternalUrl(value) {
+  let text = typeof value === "string" ? value.trim() : "";
+  if (!text) return "";
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(text) && !text.startsWith("//")) text = `https://${text}`;
+
+  try {
+    const url = new URL(text);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+  } catch (error) {
+    return "";
+  }
+}
+
+function isProjectRepo(repo) {
+  return Boolean(
+    repo &&
+    !repo.fork &&
+    typeof repo.name === "string" &&
+    typeof repo.full_name === "string" &&
+    Number(repo.size) > 0
+  );
+}
+
+function formatProjectTitle(name) {
+  const cleaned = name.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+  return cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : "Project";
+}
+
+function languageColor(name, index = 0) {
+  return LANGUAGE_COLORS[name] || LANGUAGE_FALLBACK_COLORS[index % LANGUAGE_FALLBACK_COLORS.length];
+}
+
+function buildProject(repo, languagesByRepo, isFeatured = false) {
+  const bytes = languagesByRepo?.[repo.full_name];
+  let languages = bytes
+    ? Object.entries(bytes).sort((a, b) => b[1] - a[1]).map(([name]) => name)
+    : (repo.language ? [repo.language] : []);
+
+  if (!languages.length && isFeatured) languages = FEATURED_PROJECT.languages.slice();
+
+  const description = typeof repo.description === "string" ? repo.description.trim() : "";
+  const pushedAt = repo.pushed_at || repo.updated_at || "";
+  const pushedTs = Date.parse(pushedAt);
+  const stars = repo.stargazers_count == null ? null : Math.max(0, Number(repo.stargazers_count) || 0);
+
+  return {
+    name: repo.name,
+    title: isFeatured ? FEATURED_PROJECT.title : formatProjectTitle(repo.name),
+    description: description || (isFeatured ? FEATURED_PROJECT.description : "No description yet — check out the code on GitHub."),
+    repoUrl: normalizeExternalUrl(repo.html_url) || `https://github.com/${repo.full_name}`,
+    languages: languages.slice(0, 3),
+    stars,
+    pushedAt: Number.isFinite(pushedTs) ? pushedTs : null,
+    featured: isFeatured
+  };
+}
+
+function buildLanguageSummary(projectRepos, languagesByRepo) {
+  const languageRepos = projectRepos.filter(repo => repo.language);
+  const candidates = languageRepos.slice(0, GH_LANGUAGE_REPO_LIMIT);
+  const truncated = languageRepos.length > candidates.length;
+  const byteTotals = new Map();
+  let byteRepoCount = 0;
+
+  candidates.forEach(repo => {
+    const bytes = languagesByRepo?.[repo.full_name];
+    if (!bytes) return;
+
+    const entries = Object.entries(bytes).filter(([, value]) => Number(value) > 0);
+    if (!entries.length) return;
+
+    byteRepoCount++;
+    entries.forEach(([name, value]) => {
+      byteTotals.set(name, (byteTotals.get(name) || 0) + value);
+    });
+  });
+
+  const sortItems = map => [...map.entries()]
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value);
+
+  if (byteRepoCount > 0) {
+    return {
+      source: "bytes",
+      items: sortItems(byteTotals),
+      repoCount: byteRepoCount,
+      truncated
+    };
+  }
+
+  const primaryTotals = new Map();
+
+  candidates.forEach(repo => {
+    primaryTotals.set(repo.language, (primaryTotals.get(repo.language) || 0) + 1);
+  });
+
+  if (!primaryTotals.size) return null;
+
+  return {
+    source: "primary",
+    items: sortItems(primaryTotals),
+    repoCount: [...primaryTotals.values()].reduce((sum, count) => sum + count, 0),
+    truncated
+  };
+}
+
+function buildProjects(projectRepos, languagesByRepo) {
+  const featuredRepo = projectRepos.find(repo => repo.name.toLowerCase() === FEATURED_REPO);
+  const featured = buildProject(
+    featuredRepo || {
+      name: FEATURED_REPO,
+      full_name: `${GITHUB_USER}/${FEATURED_REPO}`,
+      description: "",
+      html_url: FEATURED_PROJECT.repoUrl,
+      pushed_at: ""
+    },
+    languagesByRepo,
+    true
+  );
+
+  const others = projectRepos
+    .filter(repo => repo !== featuredRepo)
+    .sort((a, b) => {
+      const aTime = Date.parse(a.pushed_at || a.updated_at || "") || 0;
+      const bTime = Date.parse(b.pushed_at || b.updated_at || "") || 0;
+      return bTime - aTime;
+    })
+    .slice(0, GH_MAX_PROJECTS - 1)
+    .map(repo => buildProject(repo, languagesByRepo));
+
+  return [featured, ...others];
+}
+
+function buildGithubModel({ profile, events, commitSearch, repos, languagesByRepo = {} }) {
+  const reposLoaded = Array.isArray(repos);
+  const projectRepos = reposLoaded ? repos.filter(isProjectRepo) : [];
   const commitsLoaded = Boolean(commitSearch);
   const commits = (commitSearch?.items || [])
     .map(normalizeCommit)
@@ -1141,13 +1679,13 @@ function buildGithubModel({ profile, events, commitSearch, repos }) {
   // If commits are unavailable, fall back to PushEvents instead.
   const entries = commits.slice();
 
-  (events || []).forEach(event => {
+  (Array.isArray(events) ? events : []).forEach(event => {
     if (event.type === "PushEvent" && commits.length) return;
     entries.push(normalizeEvent(event));
   });
 
   if (!entries.length) {
-    (repos || []).forEach(repo => {
+    projectRepos.slice(0, GH_MAX_ITEMS).forEach(repo => {
       entries.push({
         ts: Date.parse(repo.pushed_at || repo.updated_at || ""),
         kindLabel: "Repo",
@@ -1177,7 +1715,10 @@ function buildGithubModel({ profile, events, commitSearch, repos }) {
     commitsLoaded,
     commitTotal,
     commits,
-    entries: timeline
+    entries: timeline,
+    reposLoaded,
+    projects: reposLoaded ? buildProjects(projectRepos, languagesByRepo) : [],
+    languages: reposLoaded ? buildLanguageSummary(projectRepos, languagesByRepo) : null
   };
 }
 
@@ -1211,6 +1752,42 @@ async function fetchGithub(path) {
   }
 
   return response.json();
+}
+
+async function fetchRepoLanguages(repos) {
+  const candidates = repos
+    .filter(isProjectRepo)
+    .filter(repo => repo.language)
+    .slice(0, GH_LANGUAGE_REPO_LIMIT);
+
+  if (!candidates.length) return {};
+
+  const results = await Promise.allSettled(
+    candidates.map(repo => {
+      const path = repo.full_name.split("/").map(encodeURIComponent).join("/");
+      return fetchGithub(`/repos/${path}/languages`);
+    })
+  );
+  const languagesByRepo = {};
+
+  results.forEach((result, index) => {
+    if (result.status !== "fulfilled") return;
+    if (!result.value || typeof result.value !== "object" || Array.isArray(result.value)) return;
+
+    const bytes = {};
+
+    Object.entries(result.value).forEach(([name, value]) => {
+      if (typeof value === "number" && Number.isFinite(value) && value > 0) {
+        bytes[name] = value;
+      }
+    });
+
+    if (Object.keys(bytes).length) {
+      languagesByRepo[candidates[index].full_name] = bytes;
+    }
+  });
+
+  return languagesByRepo;
 }
 
 function setGithubStatus(text, isError = false) {
@@ -1374,6 +1951,309 @@ function renderHeatmap(model) {
   heatmapScroll.scrollLeft = heatmapScroll.scrollWidth;
 }
 
+function createPanelNote(text) {
+  const note = document.createElement("p");
+  note.className = "gh-panel-note";
+  note.textContent = text;
+  return note;
+}
+
+function renderWeekLoading() {
+  ghWeekBadge.textContent = `— / ${GH_WEEKLY_GOAL} days`;
+  ghWeekBadge.classList.remove("is-complete");
+  ghWeek.replaceChildren();
+  ghWeek.setAttribute("aria-label", "Weekly commit goal loading");
+  ghWeekNote.textContent = "Loading this week's commits…";
+}
+
+function renderWeekUnavailable(message) {
+  ghWeekBadge.textContent = `— / ${GH_WEEKLY_GOAL} days`;
+  ghWeekBadge.classList.remove("is-complete");
+  ghWeek.replaceChildren();
+  ghWeek.setAttribute("aria-label", "Weekly commit goal unavailable");
+  ghWeekNote.textContent = message;
+}
+
+function renderWeekGoal(model) {
+  if (!model.commitsLoaded) {
+    renderWeekUnavailable("Commit history is unavailable right now.");
+    return;
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const weekStart = getWeekStart(today);
+  const counts = new Map();
+
+  model.commits.forEach(commit => {
+    counts.set(commit.date, (counts.get(commit.date) || 0) + 1);
+  });
+
+  let activeDays = 0;
+  const spokenDays = [];
+
+  ghWeek.replaceChildren();
+
+  for (let index = 0; index < 7; index++) {
+    const date = addDays(weekStart, index);
+    const count = counts.get(localDateKey(date)) || 0;
+    const isFuture = date > today;
+    const isToday = date.getTime() === today.getTime();
+
+    if (count > 0) activeDays++;
+
+    const cell = document.createElement("div");
+    cell.className = "gh-week-cell";
+    if (count > 0) cell.classList.add("is-active");
+    if (isToday) cell.classList.add("is-today");
+    if (isFuture) cell.classList.add("is-future");
+
+    const label = document.createElement("span");
+    label.className = "gh-week-label";
+    label.textContent = WEEKDAY_LABELS[index];
+    label.setAttribute("aria-hidden", "true");
+
+    const dot = document.createElement("span");
+    dot.className = "gh-week-dot";
+    dot.textContent = count > 0 ? String(count) : "";
+
+    cell.title = isFuture
+      ? `${WEEKDAY_NAMES[index]} · upcoming`
+      : `${WEEKDAY_NAMES[index]} · ${count} commit${count === 1 ? "" : "s"}`;
+    cell.append(label, dot);
+    ghWeek.append(cell);
+
+    spokenDays.push(isFuture
+      ? `${WEEKDAY_NAMES[index]} upcoming`
+      : `${WEEKDAY_NAMES[index]} ${count} commit${count === 1 ? "" : "s"}`);
+  }
+
+  const remaining = Math.max(0, GH_WEEKLY_GOAL - activeDays);
+  const reached = remaining === 0;
+
+  ghWeekBadge.textContent = reached ? "Goal reached" : `${activeDays} / ${GH_WEEKLY_GOAL} days`;
+  ghWeekBadge.classList.toggle("is-complete", reached);
+
+  if (reached) {
+    ghWeekNote.textContent = `${activeDays} active day${activeDays === 1 ? "" : "s"} this week — goal reached!`;
+  } else if (activeDays === 0) {
+    ghWeekNote.textContent = `No active days yet — ${remaining} to go this week.`;
+  } else {
+    ghWeekNote.textContent = `${activeDays} active day${activeDays === 1 ? "" : "s"} so far — ${remaining} more to reach your goal.`;
+  }
+
+  ghWeek.setAttribute(
+    "aria-label",
+    `Weekly commit goal: ${Math.min(activeDays, GH_WEEKLY_GOAL)} of ${GH_WEEKLY_GOAL} active days${reached ? ", goal reached" : ""}. ${spokenDays.join(", ")}.`
+  );
+}
+
+function renderLanguageLoading() {
+  ghLangBadge.textContent = "—";
+  ghLangBar.replaceChildren();
+  ghLangBar.setAttribute("aria-label", "Language mix loading");
+  ghLangLegend.replaceChildren(createPanelNote("Loading…"));
+  ghLangNote.textContent = "Reading public repositories…";
+}
+
+function renderLanguageMix(languages, reposLoaded) {
+  const items = Array.isArray(languages?.items)
+    ? languages.items.filter(item =>
+      item &&
+      typeof item.name === "string" &&
+      Number.isFinite(item.value) &&
+      item.value > 0
+    )
+    : [];
+
+  ghLangBar.replaceChildren();
+  ghLangLegend.replaceChildren();
+
+  if (!items.length) {
+    ghLangBadge.textContent = "No data";
+    ghLangBar.setAttribute("aria-label", "Language mix unavailable");
+    ghLangLegend.append(createPanelNote(
+      reposLoaded
+        ? "No language data in your public repositories yet."
+        : "Language data is unavailable right now."
+    ));
+    ghLangNote.textContent = reposLoaded
+      ? "The mix will appear once a public repository has code."
+      : "Try again when GitHub is reachable.";
+    return;
+  }
+
+  const sorted = items.slice().sort((a, b) => b.value - a.value);
+  const top = sorted.slice(0, 6);
+  const rest = sorted.slice(6);
+
+  if (rest.length) {
+    top.push({
+      name: "Other",
+      value: rest.reduce((sum, item) => sum + item.value, 0)
+    });
+  }
+
+  const percents = allocatePercents(top.map(item => item.value));
+  const byRepo = languages.source === "primary";
+  const spoken = [];
+
+  ghLangBadge.textContent = byRepo ? "By repo" : "By bytes";
+
+  top.forEach((item, index) => {
+    const percent = percents[index];
+    const percentLabel = percent > 0 ? `${percent}%` : "<1%";
+    const color = item.name === "Other" ? OTHER_LANGUAGE_COLOR : languageColor(item.name, index);
+
+    const segment = document.createElement("span");
+    segment.className = "gh-lang-segment";
+    segment.style.background = color;
+    segment.style.flexGrow = String(item.value);
+    segment.title = `${item.name}: ${percentLabel}`;
+    ghLangBar.append(segment);
+
+    const legendItem = document.createElement("span");
+    legendItem.className = "gh-lang-item";
+
+    const dot = document.createElement("i");
+    dot.style.background = color;
+    dot.setAttribute("aria-hidden", "true");
+
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+
+    const value = document.createElement("span");
+    value.textContent = percentLabel;
+
+    legendItem.append(dot, name, value);
+    ghLangLegend.append(legendItem);
+    spoken.push(`${item.name} ${percentLabel}`);
+  });
+
+  ghLangBar.setAttribute(
+    "aria-label",
+    `Language mix ${byRepo ? "by repository" : "by bytes"}: ${spoken.join(", ")}`
+  );
+
+  const repoWord = languages.repoCount === 1 ? "repo" : "repos";
+
+  const limitNote = languages.truncated ? ` (latest ${GH_LANGUAGE_REPO_LIMIT} checked)` : "";
+
+  if (byRepo) {
+    ghLangNote.textContent = `Based on the main language of ${languages.repoCount} public ${repoWord}${limitNote}.`;
+  } else {
+    ghLangNote.textContent = `By code bytes across ${languages.repoCount} public ${repoWord}${limitNote}.`;
+  }
+}
+
+function createProjectTag(language, index = 0) {
+  const tag = document.createElement("span");
+  tag.className = "tag lang-tag";
+
+  const dot = document.createElement("i");
+  dot.style.background = languageColor(language, index);
+  dot.setAttribute("aria-hidden", "true");
+
+  tag.append(dot, language);
+  return tag;
+}
+
+function createProjectLink(url) {
+  const link = document.createElement("a");
+  link.className = "project-link project-link--primary";
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+
+  const arrow = document.createElement("span");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↗";
+
+  link.append("View code", arrow);
+  return link;
+}
+
+function createProjectCard(project) {
+  const card = document.createElement("section");
+  card.className = "glass project-card";
+  attachGlassGlow(card);
+
+  const title = document.createElement("h2");
+  title.textContent = project.title;
+
+  const description = document.createElement("p");
+  description.className = "project-desc";
+  description.textContent = project.description;
+
+  card.append(title, description);
+
+  const tags = document.createElement("div");
+  tags.className = "project-tags";
+
+  (Array.isArray(project.languages) ? project.languages : []).forEach((language, index) => {
+    tags.append(createProjectTag(language, index));
+  });
+
+  if (tags.childElementCount) card.append(tags);
+
+  const foot = document.createElement("div");
+  foot.className = "project-foot";
+
+  const links = document.createElement("div");
+  links.className = "project-links";
+
+  if (project.repoUrl) links.append(createProjectLink(project.repoUrl));
+  if (links.childElementCount) foot.append(links);
+
+  if (Number.isFinite(project.stars) || Number.isFinite(project.pushedAt)) {
+    const meta = document.createElement("div");
+    meta.className = "project-meta";
+
+    if (Number.isFinite(project.stars)) {
+      const stars = document.createElement("span");
+      stars.className = "project-stars";
+      stars.textContent = `★ ${project.stars}`;
+      stars.title = `${project.stars} GitHub star${project.stars === 1 ? "" : "s"}`;
+      stars.setAttribute("aria-label", `${project.stars} GitHub star${project.stars === 1 ? "" : "s"}`);
+      meta.append(stars);
+    }
+
+    if (Number.isFinite(project.pushedAt)) {
+      const updated = document.createElement("time");
+      updated.className = "project-updated";
+      updated.dateTime = new Date(project.pushedAt).toISOString();
+      updated.textContent = `Updated ${formatFullDate(new Date(project.pushedAt))}`;
+      meta.append(updated);
+    }
+
+    if (meta.childElementCount) foot.append(meta);
+  }
+
+  if (foot.childElementCount) card.append(foot);
+  return card;
+}
+
+function renderProjects(model) {
+  projectsGrid.removeAttribute("aria-busy");
+
+  if (!model.reposLoaded) {
+    projectsGrid.classList.remove("is-single");
+    projectsNote.textContent = "Showing selected projects — GitHub sync is unavailable right now.";
+    return;
+  }
+
+  const projects = Array.isArray(model.projects) ? model.projects : [];
+  projectsGrid.classList.toggle("is-single", projects.length === 1);
+
+  if (!projects.length) {
+    projectsNote.textContent = "Showing selected projects — no public repositories were found.";
+    return;
+  }
+
+  projectsGrid.replaceChildren(...projects.map(createProjectCard));
+  projectsNote.textContent = `Synced from ${projects.length} public GitHub project${projects.length === 1 ? "" : "s"}.`;
+}
+
 function renderGithubModel(model, stale = false) {
   ghSection.removeAttribute("aria-busy");
   setGithubStatus(
@@ -1410,6 +2290,9 @@ function renderGithubModel(model, stale = false) {
   ghStats.active.textContent = model.commitsLoaded ? recentDays.size : "—";
   ghStats.followers.textContent = profile && Number.isFinite(profile.followers) ? profile.followers : "—";
 
+  renderWeekGoal(model);
+  renderLanguageMix(model.languages, Boolean(model.reposLoaded));
+  renderProjects(model);
   renderHeatmap(model);
 
   if (!model.entries.length) {
@@ -1431,6 +2314,11 @@ function renderGithubLoading() {
     element.textContent = "—";
   });
 
+  renderWeekLoading();
+  renderLanguageLoading();
+  projectsGrid.setAttribute("aria-busy", "true");
+  projectsNote.textContent = "Syncing projects from GitHub…";
+
   heatmapSummary.textContent = "Loading last 12 months…";
   heatmapGrid.setAttribute("aria-label", "Commit contribution map loading");
   heatmapMonths.replaceChildren();
@@ -1445,6 +2333,12 @@ function renderGithubLoading() {
 function renderGithubError() {
   ghSection.removeAttribute("aria-busy");
   setGithubStatus("Could not load GitHub activity", true);
+  renderWeekUnavailable("Commit history is unavailable right now.");
+  renderLanguageMix(null, false);
+  renderProjects({ reposLoaded: false });
+  Object.values(ghStats).forEach(element => {
+    element.textContent = "—";
+  });
   heatmapSummary.textContent = "Unavailable right now";
   heatmapGrid.setAttribute("aria-label", "Commit contribution map unavailable");
 
@@ -1484,7 +2378,7 @@ async function loadGithubActivity(force = false) {
       fetchGithub(`/users/${user}`),
       fetchGithub(`/users/${user}/events/public?per_page=30`),
       fetchGithub(`/search/commits?q=${commitQuery}&sort=author-date&order=desc&per_page=100`),
-      fetchGithub(`/users/${user}/repos?sort=pushed&direction=desc&per_page=6`)
+      fetchGithub(`/users/${user}/repos?sort=pushed&direction=desc&per_page=100&type=owner`)
     ]);
 
     if (loadId !== githubLoadId) return;
@@ -1494,11 +2388,21 @@ async function loadGithubActivity(force = false) {
     }
 
     const valueOf = result => result.status === "fulfilled" ? result.value : null;
+    const rawRepos = valueOf(results[3]);
+    const repos = Array.isArray(rawRepos) ? rawRepos : null;
+    let languagesByRepo = {};
+
+    if (repos) {
+      languagesByRepo = await fetchRepoLanguages(repos);
+      if (loadId !== githubLoadId) return;
+    }
+
     const model = buildGithubModel({
       profile: valueOf(results[0]),
       events: valueOf(results[1]) || [],
       commitSearch: valueOf(results[2]),
-      repos: valueOf(results[3]) || []
+      repos,
+      languagesByRepo
     });
 
     writeGithubCache(model);
