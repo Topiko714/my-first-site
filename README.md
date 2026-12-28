@@ -2,7 +2,11 @@
 
 A modern personal portfolio website built with HTML, CSS and vanilla JavaScript. Designed around a liquid glass aesthetic, featuring animated backgrounds, interactive elements and a responsive layout.
 
-\<p align="center">   \<img src="./screenshot.png" alt="Portfolio website preview" width="100%"> \</p>
+<p align="center">
+  <img src="./Képernyőkép 2026-12-28 120336.png"
+       alt="Portfolio website preview"
+       width="100%">
+</p>
 
 ## ✨ Features
 
