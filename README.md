@@ -11,6 +11,7 @@ A modern personal portfolio website built with **HTML, CSS, and JavaScript**, fe
 - **Skills Section** – Visual skill progress bars.
 - **Smooth Navigation** – Easily navigate between website sections.
 - **Accessibility** – Supports reduced-motion preferences.
+- **Github activity**
 
 ## 🛠️ Built With
 
@@ -53,7 +54,8 @@ You can personalize the website by editing `index.html`.
 - Adjust skill names and progress percentages.
 - Add your education details.
 - Showcase your projects.
-- Replace the example email and GitHub username in the Contact section.
+- Replace GitHub username in the Contact section.
+- Replace your github username to change the activitys source.
 
 You can also customize the website's colors through the CSS variables inside `:root`.
 
