@@ -3,11 +3,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="My personal portfolio website.">
 <title>My Personal Portfolio</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -21,6 +21,15 @@
   --a: #3d7bff;
   --b: #ff5d73;
   --c: #2fd1a8;
+  --gh-card: rgba(255,255,255,.24);
+  --gh-line: rgba(70,84,116,.18);
+  --heat-0: rgba(70,84,116,.12);
+  --heat-1: #b9efe2;
+  --heat-2: #77dcc5;
+  --heat-3: #3bc5a5;
+  --heat-4: #1a9d85;
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
 :root[data-theme="dark"] {
@@ -31,6 +40,32 @@
   --glass: rgba(40,52,100,.34);
   --edge: rgba(255,255,255,.24);
   --shade: rgba(0,0,0,.45);
+  --gh-card: rgba(255,255,255,.05);
+  --gh-line: rgba(255,255,255,.14);
+  --heat-0: rgba(255,255,255,.08);
+  --heat-1: #1c5d57;
+  --heat-2: #237f72;
+  --heat-3: #2eaa91;
+  --heat-4: #57ddbd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0c1126;
+    --ink: #eef2ff;
+    --soft: #b4bddb;
+    --glass: rgba(40,52,100,.34);
+    --edge: rgba(255,255,255,.24);
+    --shade: rgba(0,0,0,.45);
+    --gh-card: rgba(255,255,255,.05);
+    --gh-line: rgba(255,255,255,.14);
+    --heat-0: rgba(255,255,255,.08);
+    --heat-1: #1c5d57;
+    --heat-2: #237f72;
+    --heat-3: #2eaa91;
+    --heat-4: #57ddbd;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -112,7 +147,7 @@ body {
 
 .top {
   position: sticky;
-  top: 12px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
   z-index: 5;
   display: flex;
   flex-wrap: wrap;
@@ -143,6 +178,15 @@ nav a, button {
 
 nav a:hover, button:hover {
   background: var(--edge);
+  color: var(--bg);
+}
+
+:root[data-theme="dark"] nav a:hover, :root[data-theme="dark"] button:hover {
+  color: #fff;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--a);
 }
 
 #theme {
@@ -165,7 +209,9 @@ h1 {
 
 h2 {
   margin: 0 0 12px;
-  font-size: 1.6rem;
+  font-family: "Caveat", cursive;
+  font-size: 2.2rem;
+  line-height: 1.1;
 }
 
 h3 { margin: 0; font-size: 1.1rem; }
@@ -216,6 +262,414 @@ section { padding: 28px 32px; }
 
 .in .bar i { width: var(--w); }
 
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips span, .tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--edge);
+  background: var(--glass);
+  transition: transform .2s;
+}
+
+.chips span:hover {
+  transform: translateY(-4px) rotate(-3deg);
+}
+
+.tag {
+  font-size: .85rem;
+  margin: 4px 4px 0 0;
+}
+
+#clock {
+  font-size: 2.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.gh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.gh-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.gh-title h2 { margin: 0; }
+
+.gh-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--gh-card);
+  box-shadow: 0 6px 16px var(--shade);
+}
+
+.gh-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gh-avatar img[hidden] { display: none; }
+
+.gh-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0 0;
+  font-size: .82rem;
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+.gh-live {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 3px rgba(47,209,168,.18);
+}
+
+.gh-status.is-error .gh-live {
+  background: var(--b);
+  box-shadow: 0 0 0 3px rgba(255,93,115,.18);
+}
+
+.gh-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background: var(--glass);
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .2s, background .2s;
+}
+
+.gh-profile:hover {
+  background: var(--edge);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.gh-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gh-stat {
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--gh-card);
+}
+
+.gh-stat strong {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.gh-stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: .78rem;
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+.gh-panel {
+  margin-bottom: 18px;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  background: var(--gh-card);
+}
+
+.gh-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.gh-panel-head h3 { font-size: .95rem; }
+
+.gh-panel-note {
+  margin: 0;
+  font-size: .82rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--shade) transparent;
+}
+
+.heatmap-scroll:focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.heatmap-inner {
+  width: max-content;
+  padding-right: 2px;
+}
+
+.heatmap-months,
+.heatmap-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 12px;
+  gap: 3px;
+  width: max-content;
+}
+
+.heatmap-months {
+  grid-template-rows: 14px;
+  margin-bottom: 4px;
+}
+
+.heatmap-months span {
+  overflow: visible;
+  font-size: .68rem;
+  line-height: 14px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.heatmap-grid { grid-template-rows: repeat(7, 12px); }
+
+.heatmap-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--heat-0);
+}
+
+.heatmap-cell:not(.is-future):hover {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.heatmap-cell.is-future { background: transparent; }
+
+.heatmap-cell[data-level="1"],
+.heatmap-key i[data-level="1"] { background: var(--heat-1); }
+
+.heatmap-cell[data-level="2"],
+.heatmap-key i[data-level="2"] { background: var(--heat-2); }
+
+.heatmap-cell[data-level="3"],
+.heatmap-key i[data-level="3"] { background: var(--heat-3); }
+
+.heatmap-cell[data-level="4"],
+.heatmap-key i[data-level="4"] { background: var(--heat-4); }
+
+.heatmap-key {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: .72rem;
+  color: var(--soft);
+}
+
+.heatmap-key i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--heat-0);
+}
+
+.gh-subtitle {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.gh-feed {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gh-item {
+  position: relative;
+  padding: 10px 14px 10px 36px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--gh-card);
+  overflow-wrap: anywhere;
+}
+
+.gh-item::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--a);
+}
+
+.gh-item[data-tone="c"]::before { background: var(--c); }
+.gh-item[data-tone="b"]::before { background: var(--b); }
+
+.gh-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  bottom: -10px;
+  left: 19px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--gh-line);
+}
+
+.gh-item-title {
+  color: var(--ink);
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+a.gh-item-title:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--a);
+}
+
+.gh-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 4px;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.gh-kind {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background: var(--glass);
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.gh-item-meta a {
+  color: var(--soft);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.gh-item-meta a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.gh-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px dashed var(--edge);
+  border-radius: 16px;
+  background: var(--gh-card);
+  font-size: .95rem;
+  color: var(--soft);
+}
+
+.gh-retry {
+  padding: 4px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background: var(--glass);
+  font-size: .85rem;
+}
+
+.gh-retry:hover {
+  background: var(--edge);
+  color: var(--ink);
+}
+
+a { color: inherit; }
+
+.reveal {
+  opacity: 0;
+  translate: 0 30px;
+  transition: opacity .7s, translate .7s;
+}
+
+.reveal.show {
+  opacity: 1;
+  translate: 0;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 20;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
 footer {
   text-align: center;
   padding: 24px;
@@ -228,6 +682,11 @@ footer {
   nav { width: 100%; }
   .top { justify-content: center; }
   #theme { margin: 0 auto; }
+  .gh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gh-stat { padding: 10px 14px; }
+  .gh-stat strong { font-size: 1.55rem; }
+  .gh-panel { padding: 14px 14px 10px; }
+  .gh-profile { padding: 6px 12px; font-size: .85rem; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -250,10 +709,13 @@ footer {
 
 <div class="top">
 <nav class="glass" aria-label="Main navigation">
+<a href="#now">Now</a>
 <a href="#about">About</a>
 <a href="#skills">Skills</a>
 <a href="#education">Education</a>
+<a href="#tech">Tech</a>
 <a href="#projects">Projects</a>
+<a href="#github">GitHub</a>
 <a href="#contact">Contact</a>
 </nav>
 
@@ -262,9 +724,26 @@ footer {
 
 <header class="glass">
 <h1>Szia, I'm Topiko</h1>
-<p class="typing" id="typing"></p>
+<p class="typing" id="typing" aria-label="17-year-old Hungarian student"></p>
 <p>This is my personal website. I'm learning as I go, and this is where I'll keep track of what I can do.</p>
 </header>
+
+<div class="grid" id="now">
+
+<section class="glass">
+<h2>Currently</h2>
+<p>📚 Learning: JavaScript</p>
+<p>🛠️ Building: this portfolio</p>
+<p>🎧 Listening to: my favourite playlist</p>
+</section>
+
+<section class="glass">
+<h2>My time</h2>
+<div id="clock">--:--:--</div>
+<p>Hungary (Europe/Budapest)</p>
+</section>
+
+</div>
 
 <section class="glass full" id="about">
 <h2>About me</h2>
@@ -296,19 +775,83 @@ footer {
 
 </div>
 
+<section class="glass full" id="tech">
+<h2>Tech I use</h2>
+<div class="chips">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>Python</span>
+<span>Git</span>
+<span>GitHub</span>
+<span>VS Code</span>
+</div>
+</section>
+
 <div class="grid" id="projects">
 
 <section class="glass">
 <h2>My first website</h2>
 <p>This page, made with HTML, CSS and JavaScript.</p>
+<span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
 </section>
 
 <section class="glass">
 <h2>Next project</h2>
-<p>A 2d platformer game.</p>
+<p>A 2D platformer game.</p>
+<span class="tag">Planned</span>
 </section>
 
 </div>
+
+<section class="glass full" id="github" aria-busy="true">
+<div class="gh-head">
+  <div class="gh-title">
+    <span class="gh-avatar" aria-hidden="true">
+      <img id="gh-avatar" alt="" width="48" height="48" hidden>
+    </span>
+    <div>
+      <h2>GitHub activity</h2>
+      <p class="gh-status" id="gh-status">
+        <span class="gh-live" aria-hidden="true"></span>
+        <span id="gh-status-text" role="status" aria-live="polite">Loading public activity…</span>
+      </p>
+    </div>
+  </div>
+  <a class="gh-profile" id="gh-profile" href="https://github.com/Topiko714" target="_blank" rel="noopener noreferrer">
+    <span id="gh-handle">@Topiko714</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+</div>
+
+<div class="gh-stats" id="gh-stats">
+  <div class="gh-stat"><strong id="gh-repos">—</strong><span>Public repos</span></div>
+  <div class="gh-stat"><strong id="gh-commits">—</strong><span>Commits · 12mo</span></div>
+  <div class="gh-stat"><strong id="gh-active">—</strong><span>Active days · 30d</span></div>
+  <div class="gh-stat"><strong id="gh-followers">—</strong><span>Followers</span></div>
+</div>
+
+<div class="gh-panel">
+  <div class="gh-panel-head">
+    <h3>Contribution map</h3>
+    <p class="gh-panel-note" id="heatmap-summary">Loading last 12 months…</p>
+  </div>
+  <div class="heatmap-scroll" id="heatmap-scroll" tabindex="0" aria-label="Scrollable commit contribution map">
+    <div class="heatmap-inner">
+      <div class="heatmap-months" id="heatmap-months" aria-hidden="true"></div>
+      <div class="heatmap-grid" id="heatmap-grid" role="img" aria-label="Commit contribution map loading"></div>
+    </div>
+  </div>
+  <div class="heatmap-key" aria-hidden="true">
+    <span>Less</span>
+    <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>
+    <span>More</span>
+  </div>
+</div>
+
+<h3 class="gh-subtitle">Recent activity</h3>
+<ul class="gh-feed" id="feed"><li class="gh-empty">Loading…</li></ul>
+</section>
 
 <section class="glass full" id="contact">
 <h2>Contact</h2>
@@ -390,6 +933,633 @@ if ("IntersectionObserver" in window) {
 } else {
   skills.classList.add("in");
 }
+
+const clock = document.getElementById("clock");
+
+function tick() {
+  clock.textContent = new Date().toLocaleTimeString("en-GB", {
+    timeZone: "Europe/Budapest"
+  });
+}
+
+tick();
+setInterval(tick, 1000);
+
+const GITHUB_USER = "Topiko714";
+const GITHUB_API = "https://api.github.com";
+const GH_CACHE_KEY = `gh-activity:${GITHUB_USER}`;
+const GH_CACHE_TTL = 5 * 60 * 1000;
+const GH_MAX_ITEMS = 8;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const ghSection = document.getElementById("github");
+const ghStatus = document.getElementById("gh-status");
+const ghStatusText = document.getElementById("gh-status-text");
+const ghAvatar = document.getElementById("gh-avatar");
+const ghHandle = document.getElementById("gh-handle");
+const ghProfile = document.getElementById("gh-profile");
+const feed = document.getElementById("feed");
+const heatmapScroll = document.getElementById("heatmap-scroll");
+const heatmapMonths = document.getElementById("heatmap-months");
+const heatmapGrid = document.getElementById("heatmap-grid");
+const heatmapSummary = document.getElementById("heatmap-summary");
+
+const ghStats = {
+  repos: document.getElementById("gh-repos"),
+  commits: document.getElementById("gh-commits"),
+  active: document.getElementById("gh-active"),
+  followers: document.getElementById("gh-followers")
+};
+
+const githubEventInfo = {
+  PushEvent: {
+    label: "Push",
+    title: () => "Pushed commits"
+  },
+  CreateEvent: {
+    label: "Create",
+    title: event => {
+      const payload = event.payload || {};
+
+      if (payload.ref_type === "repository") return "Created a repository";
+      if (payload.ref_type === "branch") return `Created branch ${payload.ref || ""}`.trim();
+      if (payload.ref_type === "tag") return `Created tag ${payload.ref || ""}`.trim();
+      return "Created something new";
+    }
+  },
+  WatchEvent: {
+    label: "Star",
+    title: () => "Starred a repository"
+  },
+  ForkEvent: {
+    label: "Fork",
+    title: () => "Forked a repository"
+  },
+  PullRequestEvent: {
+    label: "Pull request",
+    title: event => {
+      const payload = event.payload || {};
+
+      if (payload.action === "opened") return "Opened a pull request";
+      if (payload.action === "reopened") return "Reopened a pull request";
+      if (payload.action === "closed") {
+        return payload.pull_request?.merged ? "Merged a pull request" : "Closed a pull request";
+      }
+      return "Updated a pull request";
+    }
+  },
+  IssuesEvent: {
+    label: "Issue",
+    title: event => `${capitalizeWord(event.payload?.action || "updated")} an issue`
+  },
+  IssueCommentEvent: {
+    label: "Comment",
+    title: () => "Commented on an issue"
+  },
+  PullRequestReviewEvent: {
+    label: "Review",
+    title: () => "Reviewed a pull request"
+  },
+  ReleaseEvent: {
+    label: "Release",
+    title: event => `${capitalizeWord(event.payload?.action || "published")} a release`
+  },
+  PublicEvent: {
+    label: "Public",
+    title: () => "Made a repository public"
+  },
+  DeleteEvent: {
+    label: "Delete",
+    title: event => `Deleted ${event.payload?.ref_type || "a ref"}`
+  }
+};
+
+function capitalizeWord(word) {
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+function localDateKey(timestamp) {
+  const date = new Date(timestamp);
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function addDays(date, amount) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + amount);
+  return result;
+}
+
+function getHeatmapStart() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return addDays(today, -(today.getDay() + 52 * 7));
+}
+
+function formatFullDate(date) {
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function timeAgo(timestamp) {
+  const seconds = Math.max(0, Math.round((Date.now() - timestamp) / 1000));
+
+  if (seconds < 60) return "just now";
+  if (seconds < 3600) return `${Math.floor(seconds / 60)} min ago`;
+  if (seconds < 86400) return `${Math.floor(seconds / 3600)} h ago`;
+  return formatFullDate(new Date(timestamp));
+}
+
+function getEventUrl(event) {
+  const payload = event.payload || {};
+
+  return (
+    payload.issue?.html_url ||
+    payload.pull_request?.html_url ||
+    payload.review?.html_url ||
+    payload.release?.html_url ||
+    payload.forkee?.html_url ||
+    `https://github.com/${event.repo.name}`
+  );
+}
+
+function getEventTone(type) {
+  if (type === "PushEvent") return "c";
+  if (type === "WatchEvent" || type === "ForkEvent") return "b";
+  return "a";
+}
+
+function normalizeCommit(item) {
+  const message = (item.commit?.message || "Commit").split("\n")[0].trim() || "Commit";
+  const ts = Date.parse(item.commit?.author?.date || item.commit?.committer?.date || "");
+  const repo = item.repository?.full_name || "";
+
+  return {
+    ts,
+    date: localDateKey(ts),
+    kindLabel: "Commit",
+    tone: "c",
+    title: message,
+    repo,
+    repoUrl: item.repository?.html_url || (repo ? `https://github.com/${repo}` : ""),
+    url: item.html_url || ""
+  };
+}
+
+function normalizeEvent(event) {
+  const details = githubEventInfo[event.type] || {
+    label: "Activity",
+    title: () => "New public activity"
+  };
+  const repo = event.repo?.name || "";
+
+  return {
+    ts: Date.parse(event.created_at),
+    kindLabel: details.label,
+    tone: getEventTone(event.type),
+    title: details.title(event),
+    repo,
+    repoUrl: repo ? `https://github.com/${repo}` : "",
+    url: getEventUrl(event)
+  };
+}
+
+function buildGithubModel({ profile, events, commitSearch, repos }) {
+  const commitsLoaded = Boolean(commitSearch);
+  const commits = (commitSearch?.items || [])
+    .map(normalizeCommit)
+    .filter(commit => Number.isFinite(commit.ts));
+  const commitTotal = typeof commitSearch?.total_count === "number" ? commitSearch.total_count : null;
+
+  // Commit search covers pushes even when the public events feed is empty.
+  // If commits are unavailable, fall back to PushEvents instead.
+  const entries = commits.slice();
+
+  (events || []).forEach(event => {
+    if (event.type === "PushEvent" && commits.length) return;
+    entries.push(normalizeEvent(event));
+  });
+
+  if (!entries.length) {
+    (repos || []).forEach(repo => {
+      entries.push({
+        ts: Date.parse(repo.pushed_at || repo.updated_at || ""),
+        kindLabel: "Repo",
+        tone: "a",
+        title: "Updated a repository",
+        repo: repo.full_name || repo.name || "",
+        repoUrl: repo.html_url || "",
+        url: repo.html_url || ""
+      });
+    });
+  }
+
+  const timeline = entries
+    .filter(entry => Number.isFinite(entry.ts))
+    .sort((a, b) => b.ts - a.ts)
+    .slice(0, GH_MAX_ITEMS);
+
+  return {
+    syncedAt: Date.now(),
+    profile: profile ? {
+      login: profile.login,
+      avatarUrl: profile.avatar_url,
+      profileUrl: profile.html_url,
+      publicRepos: profile.public_repos,
+      followers: profile.followers
+    } : null,
+    commitsLoaded,
+    commitTotal,
+    commits,
+    entries: timeline
+  };
+}
+
+function readGithubCache() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY));
+    const isValid = cached &&
+      typeof cached.syncedAt === "number" &&
+      Array.isArray(cached.commits) &&
+      Array.isArray(cached.entries);
+
+    return isValid ? cached : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function writeGithubCache(model) {
+  try {
+    localStorage.setItem(GH_CACHE_KEY, JSON.stringify(model));
+  } catch (error) {}
+}
+
+async function fetchGithub(path) {
+  const response = await fetch(`${GITHUB_API}${path}`, {
+    headers: { Accept: "application/vnd.github+json" }
+  });
+
+  if (!response.ok) {
+    throw new Error(`GitHub request failed (${response.status})`);
+  }
+
+  return response.json();
+}
+
+function setGithubStatus(text, isError = false) {
+  ghStatusText.textContent = text;
+  ghStatus.classList.toggle("is-error", isError);
+}
+
+function makeSeparator() {
+  const separator = document.createElement("span");
+  separator.textContent = "·";
+  separator.setAttribute("aria-hidden", "true");
+  return separator;
+}
+
+function createFeedItem(entry) {
+  const item = document.createElement("li");
+  item.className = "gh-item";
+  item.dataset.tone = entry.tone || "a";
+
+  const title = document.createElement(entry.url ? "a" : "span");
+  title.className = "gh-item-title";
+  title.textContent = entry.title;
+
+  if (entry.url) {
+    title.href = entry.url;
+    title.target = "_blank";
+    title.rel = "noopener noreferrer";
+  }
+
+  const meta = document.createElement("div");
+  meta.className = "gh-item-meta";
+
+  const kind = document.createElement("span");
+  kind.className = "gh-kind";
+  kind.textContent = entry.kindLabel;
+  meta.append(kind);
+
+  if (entry.repo) {
+    meta.append(makeSeparator());
+
+    if (entry.repoUrl) {
+      const repoLink = document.createElement("a");
+      repoLink.href = entry.repoUrl;
+      repoLink.target = "_blank";
+      repoLink.rel = "noopener noreferrer";
+      repoLink.textContent = entry.repo;
+      meta.append(repoLink);
+    } else {
+      const repoName = document.createElement("span");
+      repoName.textContent = entry.repo;
+      meta.append(repoName);
+    }
+  }
+
+  const date = new Date(entry.ts);
+  meta.append(makeSeparator());
+
+  const time = document.createElement("time");
+  time.dateTime = date.toISOString();
+  time.textContent = date.toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+  meta.append(time);
+
+  item.append(title, meta);
+  return item;
+}
+
+function heatLevel(count) {
+  if (count <= 0) return 0;
+  if (count === 1) return 1;
+  if (count === 2) return 2;
+  if (count <= 4) return 3;
+  return 4;
+}
+
+function renderHeatmap(model) {
+  const counts = new Map();
+  model.commits.forEach(commit => {
+    counts.set(commit.date, (counts.get(commit.date) || 0) + 1);
+  });
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const firstWeek = getHeatmapStart();
+  const totalWeeks = 53;
+
+  heatmapMonths.replaceChildren();
+  heatmapGrid.replaceChildren();
+
+  const monthStarts = [];
+  let previousMonth = -1;
+
+  for (let week = 0; week < totalWeeks; week++) {
+    const start = addDays(firstWeek, week * 7);
+
+    if (start.getMonth() !== previousMonth) {
+      monthStarts.push({ week, month: start.getMonth() });
+      previousMonth = start.getMonth();
+    }
+  }
+
+  const monthLabels = Array(totalWeeks).fill("");
+
+  monthStarts.forEach((item, index) => {
+    const next = monthStarts[index + 1];
+
+    // Skip a tiny partial month at the start so its label cannot overlap the next one.
+    if (index === 0 && next && next.week - item.week < 3) return;
+
+    monthLabels[item.week] = MONTH_LABELS[item.month];
+  });
+
+  monthLabels.forEach(text => {
+    const label = document.createElement("span");
+    label.textContent = text;
+    heatmapMonths.append(label);
+  });
+
+  let activeDays = 0;
+  let commitsInYear = 0;
+
+  for (let week = 0; week < totalWeeks; week++) {
+    for (let day = 0; day < 7; day++) {
+      const date = addDays(firstWeek, week * 7 + day);
+      const cell = document.createElement("span");
+      cell.className = "heatmap-cell";
+
+      if (date > today) {
+        cell.classList.add("is-future");
+      } else {
+        const count = counts.get(localDateKey(date)) || 0;
+        cell.dataset.level = String(heatLevel(count));
+        cell.title = `${count} commit${count === 1 ? "" : "s"} on ${formatFullDate(date)}`;
+        commitsInYear += count;
+        if (count > 0) activeDays++;
+      }
+
+      heatmapGrid.append(cell);
+    }
+  }
+
+  if (!model.commitsLoaded) {
+    heatmapSummary.textContent = "Contribution history is unavailable right now";
+    heatmapGrid.setAttribute("aria-label", "Commit contribution map unavailable");
+  } else {
+    const total = typeof model.commitTotal === "number" ? model.commitTotal : commitsInYear;
+    const summary = total === 0
+      ? "No public commits in the last year yet"
+      : `${total} public commit${total === 1 ? "" : "s"} · ${activeDays} active day${activeDays === 1 ? "" : "s"} in the last year`;
+
+    heatmapSummary.textContent = summary;
+    heatmapGrid.setAttribute("aria-label", `Commit contribution map: ${summary}`);
+  }
+
+  heatmapScroll.scrollLeft = heatmapScroll.scrollWidth;
+}
+
+function renderGithubModel(model, stale = false) {
+  ghSection.removeAttribute("aria-busy");
+  setGithubStatus(
+    stale
+      ? `Showing saved activity from ${timeAgo(model.syncedAt)}`
+      : `Updated ${timeAgo(model.syncedAt)}`,
+    stale
+  );
+
+  const profile = model.profile;
+
+  if (profile) {
+    if (profile.avatarUrl) {
+      ghAvatar.onerror = () => {
+        ghAvatar.hidden = true;
+      };
+      ghAvatar.src = profile.avatarUrl;
+      ghAvatar.hidden = false;
+    }
+
+    if (profile.profileUrl) ghProfile.href = profile.profileUrl;
+    if (profile.login) ghHandle.textContent = `@${profile.login}`;
+  }
+
+  const monthAgo = Date.now() - 30 * DAY_MS;
+  const recentDays = new Set(
+    model.commits
+      .filter(commit => commit.ts >= monthAgo)
+      .map(commit => commit.date)
+  );
+
+  ghStats.repos.textContent = profile && Number.isFinite(profile.publicRepos) ? profile.publicRepos : "—";
+  ghStats.commits.textContent = model.commitTotal ?? "—";
+  ghStats.active.textContent = model.commitsLoaded ? recentDays.size : "—";
+  ghStats.followers.textContent = profile && Number.isFinite(profile.followers) ? profile.followers : "—";
+
+  renderHeatmap(model);
+
+  if (!model.entries.length) {
+    const empty = document.createElement("li");
+    empty.className = "gh-empty";
+    empty.textContent = "No public GitHub activity yet. Push a commit or star a repository and it will show up here.";
+    feed.replaceChildren(empty);
+    return;
+  }
+
+  feed.replaceChildren(...model.entries.map(createFeedItem));
+}
+
+function renderGithubLoading() {
+  ghSection.setAttribute("aria-busy", "true");
+  setGithubStatus("Loading public activity…");
+
+  Object.values(ghStats).forEach(element => {
+    element.textContent = "—";
+  });
+
+  heatmapSummary.textContent = "Loading last 12 months…";
+  heatmapGrid.setAttribute("aria-label", "Commit contribution map loading");
+  heatmapMonths.replaceChildren();
+  heatmapGrid.replaceChildren();
+
+  const loading = document.createElement("li");
+  loading.className = "gh-empty";
+  loading.textContent = "Loading…";
+  feed.replaceChildren(loading);
+}
+
+function renderGithubError() {
+  ghSection.removeAttribute("aria-busy");
+  setGithubStatus("Could not load GitHub activity", true);
+  heatmapSummary.textContent = "Unavailable right now";
+  heatmapGrid.setAttribute("aria-label", "Commit contribution map unavailable");
+
+  const empty = document.createElement("li");
+  empty.className = "gh-empty";
+  empty.append("GitHub activity could not be loaded right now.");
+
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "gh-retry";
+  retry.textContent = "Try again";
+  retry.addEventListener("click", () => loadGithubActivity(true));
+
+  empty.append(retry);
+  feed.replaceChildren(empty);
+}
+
+let githubLoadId = 0;
+
+async function loadGithubActivity(force = false) {
+  const loadId = ++githubLoadId;
+  const cached = readGithubCache();
+
+  if (cached && !force && Date.now() - cached.syncedAt < GH_CACHE_TTL) {
+    renderGithubModel(cached);
+    return;
+  }
+
+  renderGithubLoading();
+
+  const user = encodeURIComponent(GITHUB_USER);
+  const since = localDateKey(getHeatmapStart());
+  const commitQuery = encodeURIComponent(`author:${GITHUB_USER} committer-date:>=${since}`);
+
+  try {
+    const results = await Promise.allSettled([
+      fetchGithub(`/users/${user}`),
+      fetchGithub(`/users/${user}/events/public?per_page=30`),
+      fetchGithub(`/search/commits?q=${commitQuery}&sort=author-date&order=desc&per_page=100`),
+      fetchGithub(`/users/${user}/repos?sort=pushed&direction=desc&per_page=6`)
+    ]);
+
+    if (loadId !== githubLoadId) return;
+
+    if (results.every(result => result.status === "rejected")) {
+      throw new Error("GitHub requests failed");
+    }
+
+    const valueOf = result => result.status === "fulfilled" ? result.value : null;
+    const model = buildGithubModel({
+      profile: valueOf(results[0]),
+      events: valueOf(results[1]) || [],
+      commitSearch: valueOf(results[2]),
+      repos: valueOf(results[3]) || []
+    });
+
+    writeGithubCache(model);
+    renderGithubModel(model);
+  } catch (error) {
+    if (loadId !== githubLoadId) return;
+
+    if (cached) {
+      renderGithubModel(cached, true);
+    } else {
+      renderGithubError();
+    }
+  }
+}
+
+loadGithubActivity();
+
+const sections = document.querySelectorAll("section");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  });
+
+  sections.forEach(section => {
+    section.classList.add("reveal");
+    revealObserver.observe(section);
+  });
+}
+
+const confettiEmojis = ["🌶️", "✨", "🎉", "💙"];
+
+function party() {
+  for (let i = 0; i < 60; i++) {
+    const confetti = document.createElement("span");
+    confetti.className = "confetti";
+    confetti.textContent = confettiEmojis[i % confettiEmojis.length];
+    confetti.style.left = Math.random() * 95 + "vw";
+    confetti.style.animationDelay = Math.random() + "s";
+    document.body.append(confetti);
+
+    setTimeout(() => confetti.remove(), 4500);
+  }
+}
+
+let typed = "";
+let clicks = 0;
+
+addEventListener("keydown", event => {
+  typed = (typed + event.key.toLowerCase()).slice(-4);
+  if (typed === "szia") party();
+});
+
+document.querySelector("h1").addEventListener("click", () => {
+  if (++clicks % 5 === 0) party();
+});
 </script>
 
 </body>
