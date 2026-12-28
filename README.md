@@ -1,45 +1,41 @@
-A modern personal portfolio website built with **HTML, CSS, and JavaScript**, featuring a liquid glass (glassmorphism) design, animated gradient backgrounds, and a light/dark theme.
+# My First Site
+
+A modern personal portfolio website built with HTML, CSS and vanilla JavaScript. Designed around a liquid glass aesthetic, featuring animated backgrounds, interactive elements and a responsive layout.
+
+\<p align="center">   \<img src="./screenshot.png" alt="Portfolio website preview" width="100%"> \</p>
 
 ## ✨ Features
 
-- **Liquid Glass Design** – Frosted glass effects, transparency, and background blur.
-- **Animated Background** – Smoothly moving gradient blobs.
+- **Liquid Glass UI** – Frosted glass effects, transparency and background blur.
+- **Animated Background** – Smoothly animated gradient blobs.
 - **Dark & Light Mode** – Switch between themes with saved preferences.
 - **Typing Animation** – Animated introduction text.
 - **Interactive Effects** – Dynamic lighting effects when hovering over glass elements.
-- **Responsive Layout** – Designed to work on desktop, tablet, and mobile.
-- **Skills Section** – Visual skill progress bars.
-- **Smooth Navigation** – Easily navigate between website sections.
+- **Live GitHub Activity** – Displays public GitHub statistics, contributions and recent activity.
+- **Project Showcase** – Automatically displays public GitHub repositories.
+- **Live Clock** – Displays the current time.
+- **Responsive Design** – Supports desktop, tablet and mobile devices.
 - **Accessibility** – Supports reduced-motion preferences.
-- **Github activity**
 
 ## 🛠️ Built With
 
 - HTML5
 - CSS3
-- JavaScript
-- [Google Fonts – Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)
-
-## 📂 Project Structure
-
-```text
-personal-portfolio/
-│
-├── index.html       # Main website
-└── README.md        # Project documentation
-```
+- Vanilla JavaScript
+- GitHub REST API
+- Google Fonts
 
 ## 🚀 Getting Started
 
-No installation, frameworks, or build tools are required.
+No installation, frameworks or build tools are required.
 
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/personal-portfolio.git
+   git clone https://github.com/Topiko714/my-first-site.git
    ```
 
-2. Open the project folder.
+2. Open the downloaded folder.
 
 3. Open `index.html` in your browser.
 
@@ -47,45 +43,38 @@ That's it! The website is ready to use.
 
 ## 🎨 Customization
 
-You can personalize the website by editing `index.html`.
+The website can be customized directly through `index.html`.
 
-- Change your name and introduction in the header.
-- Update your personal information in the About section.
-- Adjust skill names and progress percentages.
-- Add your education details.
-- Showcase your projects.
-- Replace GitHub username in the Contact section.
-- Replace your github username to change the activitys source.
+You can:
 
-You can also customize the website's colors through the CSS variables inside `:root`.
+- Change the introduction and personal information.
+- Add or remove projects.
+- Customize skills and progress indicators.
+- Change the color palette through CSS variables.
+- Connect your own GitHub account by updating the GitHub username in the JavaScript configuration.
 
 ## 🌐 Deployment
 
-You can host this website for free using **GitHub Pages**.
+The website can be hosted for free using GitHub Pages.
 
-1. Open your repository on GitHub.
-2. Navigate to **Settings → Pages**.
-3. Under Build and deployment, select **Deploy from a branch**.
+1. Open the repository settings.
+2. Navigate to **Pages**.
+3. Select **Deploy from a branch**.
 4. Choose the `main` branch and `/ (root)` folder.
-5. Click Save.
+5. Save your changes.
 
-Your website will be available at:
+After deployment, the website should be available at:
 
-`https://YOUR-USERNAME.github.io/personal-portfolio/`
+[https://Topiko714.github.io/my-first-site/](https://Topiko714.github.io/my-first-site/)
 
-## 📌 Future Improvements
+## 🤖 AI Disclosure
 
-- [ ] Add more personal projects.
-- [ ] Add project preview images.
-- [ ] Improve the mobile navigation.
-- [ ] Add downloadable CV functionality.
-- [ ] Add more interactive animations.
-- [ ] Create separate project pages.
+AI tools were used during development to assist with brainstorming, troubleshooting, code improvements and documentation. The implementation was reviewed and customized throughout the development process.
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License](LICENSE).
+No separate license file is currently included in this repository.
 
 ---
 
-**Made in Hungary, one line of code at a time.** 🇭🇺
+Made with curiosity and code in Hungary 🇭🇺
